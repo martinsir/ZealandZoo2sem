@@ -1,10 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using ZealandZooLib.model;
+
 namespace ZealanZoo
 {
     public class Program
     {
         public static void Main(string[] args)
         {
+
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<ZealandProjectsContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             // Add services to the container.
             builder.Services.AddRazorPages();
