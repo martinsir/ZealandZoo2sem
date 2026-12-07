@@ -1,0 +1,61 @@
+﻿@page
+@model ZealanZoo.CreateEventModel
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="NewEvent.Title" class="form-label">Title</label>
+                <input asp-for="NewEvent.Title" class="form-control" required />
+                <span asp-validation-for="NewEvent.Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NewEvent.Description" class="form-label">Description</label>
+                <textarea asp-for="NewEvent.Description" class="form-control" rows="4" required></textarea>
+                <span asp-validation-for="NewEvent.Description" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col mb-3">
+                    <label asp-for="NewEvent.StartTime" class="form-label">Start time</label>
+                    <input asp-for="NewEvent.StartTime" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" class="form-control" required />
+                    <span asp-validation-for="NewEvent.StartTime" class="text-danger"></span>
+                </div>
+                <div class="col mb-3">
+                    <label asp-for="NewEvent.EndTime" class="form-label">End time</label>
+                    <input asp-for="NewEvent.EndTime" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" class="form-control" required />
+                    <span asp-validation-for="NewEvent.EndTime" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NewEvent.MaxParticipants" class="form-label">Max participants (optional)</label>
+                <input asp-for="NewEvent.MaxParticipants" type="number" min="1" class="form-control" />
+                <span asp-validation-for="NewEvent.MaxParticipants" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NewEvent.CategoryId" class="form-label">Category</label>
+                <select asp-for="NewEvent.CategoryId" asp-items="Model.Categories" class="form-select" required>
+                    <option value="">-- Choose category --</option>
+                </select>
+                <span asp-validation-for="NewEvent.CategoryId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create event</button>
+            <a asp-page="/Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

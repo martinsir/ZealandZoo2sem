@@ -4,6 +4,11 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>3edb132a-9052-47f6-b5a6-6b219f2dc865</UserSecretsId>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ZealandZooLib\ZealandZooLib.csproj" />
+  </ItemGroup>
 
 </Project>
