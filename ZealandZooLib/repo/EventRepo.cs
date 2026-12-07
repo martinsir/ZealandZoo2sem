@@ -19,4 +19,27 @@ public class EventRepo
         _DBcontext.SaveChanges();
         return newEvent;
     }
+
+    public Event? DeleteEvent(int eventId)
+    {
+        var eventToDelete = GetEventById(eventId);
+        if (eventToDelete != null)
+        {
+            _DBcontext.Events.Remove(eventToDelete);
+            _DBcontext.SaveChanges();
+        }
+        return eventToDelete;
+    }
+
+    public Event UpdateEvent(Event updatedEvent)
+    {
+        _DBcontext.Events.Update(updatedEvent);
+        _DBcontext.SaveChanges();
+        return updatedEvent;
+    }
+
+    public Event? GetEventById(int eventId)
+    {
+        return _DBcontext.Events.Find(eventId);
+    }
 }
