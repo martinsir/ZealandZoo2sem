@@ -1,5 +1,6 @@
 using System;
 using ZealandZooLib.model;
+using Microsoft.EntityFrameworkCore;
 
 namespace ZealandZooLib.repo;
 
@@ -18,5 +19,14 @@ public class EventRepo
         _DBcontext.Events.Add(newEvent);
         _DBcontext.SaveChanges();
         return newEvent;
+    }
+    // Retrieves upcoming events from the database, including their categories.
+    public List<Event> GetUpcomingEvents()
+    {
+        return _DBcontext.Events
+            .Include(e => e.Category)
+            .Where(e => e.StartTime >= DateTime.Now)
+            .OrderBy(e => e.StartTime)
+            .ToList();
     }
 }
