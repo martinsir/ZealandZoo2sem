@@ -12,6 +12,7 @@ namespace ZealanZoo
 
             builder.Services.AddDbContext<ZealandProjectsContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             builder.Services.AddScoped<ZealandZooLib.repo.EventRepo>();
+            builder.Services.AddScoped<ZealandZooLib.repo.OpeningHourRepo>();
 
             // Add services to the container.
             builder.Services.AddRazorPages();
