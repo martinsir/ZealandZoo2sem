@@ -1,0 +1,27 @@
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using ZealandZooLib.model;
+using ZealandZooLib.repo;
+
+namespace ZealanZoo.Pages.Events
+{
+    public class EventOverviewModel : PageModel
+    {
+        // Repository used to retrieve events from the database
+        private readonly EventRepo _eventRepo;
+
+        // Stores the upcoming events that will be displayed on the page
+        public List<Event> UpcomingEvents { get; set; } = new();
+
+        // Dependency Injection provides the repository through the constructor
+        public EventOverviewModel(EventRepo eventRepo)
+        {
+
+            _eventRepo = eventRepo;
+        }
+        // Runs when the user opens the page with a GET request
+        public void OnGet()
+        {
+            UpcomingEvents = _eventRepo.GetUpcomingEvents();
+        }
+    }
+}

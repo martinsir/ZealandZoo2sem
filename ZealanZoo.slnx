@@ -1,4 +1,5 @@
+
 <Solution>
-  <Project Path="../../../../../../../../Workspace/School/Github/2-semester-project/ZealandZoo2sem/ZealandZooLib/ZealandZooLib.csproj" Id="fd61244b-12f2-4825-8c57-d168de8509af" />
-  <Project Path="../../../../../../../../Workspace/School/Github/2-semester-project/ZealandZoo2sem/ZealanZoo/ZealanZoo.csproj" />
+  <Project Path="ZealandZooLib/ZealandZooLib.csproj" />
+  <Project Path="ZealanZoo/ZealanZoo.csproj" />
 </Solution>

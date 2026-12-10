@@ -1,0 +1,52 @@
+﻿@page
+@model ZealanZoo.Pages.Events.EventOverviewModel
+@{
+
+    ViewData["Title"] = "Upcoming Events";
+
+}
+
+<h1>Upcoming Events</h1>
+
+<p>See what's happening at ZealandZoo!</p>
+
+@if (Model.UpcomingEvents.Count == 0)
+{
+    <p>There are currently no upcoming events.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        @* Loop through upcoming events and display each one as a card. *@
+        @foreach (var zooEvent in Model.UpcomingEvents)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+
+                        <h3 class="card-title">@zooEvent.Title</h3>
+
+                        <p class="card-text">@zooEvent.Description</p>
+
+                        <p>
+
+                            <strong>Category:</strong>
+                            @(zooEvent.Category?.Name ?? "Uncategorized")
+
+                        </p>
+
+                        <p>
+
+                            <strong>Date:</strong>
+                            @zooEvent.StartTime.ToString("dd-MM-yyyy HH:mm")
+
+                        </p>
+
+
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+}
