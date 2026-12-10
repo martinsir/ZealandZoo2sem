@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Zealand Zoo - temporary build logs
+/Output-Build*.txt
+
+# Zealand Zoo - temporary SQL queries
+/SQLQuery*.sql
