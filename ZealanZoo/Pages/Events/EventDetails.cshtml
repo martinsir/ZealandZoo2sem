@@ -1,0 +1,46 @@
+﻿@page
+@model ZealanZoo.Pages.Events.EventDetailsModel
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<h1> Event Details</h1>
+
+@if (Model.SelectedEvent != null)
+{
+    <div class="card">
+        <div class="card-body">
+
+            <h2 class="card-title">@Model.SelectedEvent.Title</h2>
+
+
+            <p class="card-text">
+                @Model.SelectedEvent.Description
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                @(Model.SelectedEvent.Category?.Name ?? "Uncategorized")
+            </p>
+
+            <p>
+                <strong>Start:</strong>
+                @Model.SelectedEvent.StartTime.ToString("dd-MM-yyyy HH:mm")
+
+            </p>
+
+            <p>
+                <strong>End:</strong>
+                @Model.SelectedEvent.EndTime.ToString("dd-MM-yyyy HH:mm")
+
+            </p>
+
+        </div>
+
+
+    </div>
+}
+
+<a asp-page="/Events/EventOverview" class="btn btn-secondary mt-3">
+    Back to Events
+</a>

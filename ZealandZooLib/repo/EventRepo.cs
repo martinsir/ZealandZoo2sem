@@ -29,4 +29,14 @@ public class EventRepo
             .OrderBy(e => e.StartTime)
             .ToList();
     }
+
+    public Event? GetEventById(int eventId)
+    {
+        //Retrive a single event and its category from the database
+        return _DBcontext.Events
+            .Include(e => e.Category)
+            .FirstOrDefault(e => e.EventId == eventId);
+
+
+    }
 }

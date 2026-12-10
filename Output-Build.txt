@@ -1,0 +1,6 @@
+﻿Build started at 14:15...
+1>------ Build started: Project: ZealanZoo, Configuration: Debug Any CPU ------
+1>C:\Users\doubl\Documents\Gitprojects\ZealandZoo2sem\ZealanZoo\Pages\Events\CreateEvent.cshtml.cs(14,16,14,32): warning CS8618: Non-nullable property 'Categories' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+1>  ZealanZoo -> C:\Users\doubl\Documents\Gitprojects\ZealandZoo2sem\ZealanZoo\bin\Debug\net10.0\ZealanZoo.dll
+========== Build: 1 succeeded, 0 failed, 1 up-to-date, 0 skipped ==========
+========== Build completed at 14:15 and took 00,551 seconds ==========
