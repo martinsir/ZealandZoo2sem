@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 using ZealandZooLib.model;
 using ZealandZooLib.repo;
 
 namespace ZealanZoo.Pages.Events
 {
+    [Authorize(Roles = "Staff")]
     public class EditEventModel : PageModel
     {
         private readonly EventRepo _eventRepo;

@@ -44,23 +44,30 @@ else
                         </p>
 
                         <div class="d-flex gap-2">
+
                             <a asp-page="/Events/EventDetails"
                                asp-route-id="@zooEvent.EventId"
                                class="btn btn-primary">
                                 View Details
                             </a>
 
-                            <a asp-page="/Events/EditEvent"
-                               asp-route-id="@zooEvent.EventId"
-                               class="btn btn-warning">
-                                Edit
-                            </a>
+                            @* Only Staff can see administration buttons *@
+                            @if (User.IsInRole("Staff"))
+                            {
+                                <a asp-page="/Events/EditEvent"
+                                   asp-route-id="@zooEvent.EventId"
+                                   class="btn btn-warning">
+                                    Edit
+                                </a>
 
-                            @* Delete is a POST form so a plain link can't delete events *@
-                            <form method="post" asp-page-handler="Delete" asp-route-id="@zooEvent.EventId"
-                                  onsubmit="return confirm('Delete this event?');">
-                                <button type="submit" class="btn btn-danger">Delete</button>
-                            </form>
+                                @* Delete is a POST form so a plain link can't delete events *@
+                                <form method="post" asp-page-handler="Delete"
+                                      asp-route-id="@zooEvent.EventId"
+                                      onsubmit="return confirm('Delete this event?');">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            }
+
                         </div>
 
 

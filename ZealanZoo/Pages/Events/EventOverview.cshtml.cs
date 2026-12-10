@@ -28,6 +28,18 @@ namespace ZealanZoo.Pages.Events
         // Runs when the Delete button on an event card is submitted
         public IActionResult OnPostDelete(int id)
         {
+            // Require the user to be authenticated
+            if (User.Identity?.IsAuthenticated != true)
+            {
+                return Challenge();
+            }
+
+            // Ensure that only Staff can delete events
+            if (!User.IsInRole("Staff"))
+            {
+                return Forbid();
+            }
+
             _eventRepo.DeleteEvent(id);
             return RedirectToPage();
         }

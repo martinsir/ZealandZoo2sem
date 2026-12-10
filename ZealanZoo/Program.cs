@@ -1,5 +1,8 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using ZealandZooLib.model;
+using ZealandZooLib.repo;
 
 namespace ZealanZoo
 {
@@ -11,13 +14,30 @@ namespace ZealanZoo
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddDbContext<ZealandProjectsContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-            builder.Services.AddScoped<ZealandZooLib.repo.EventRepo>();
-            builder.Services.AddScoped<ZealandZooLib.repo.OpeningHourRepo>();
+            //builder.Services.AddScoped<ZealandZooLib.repo.EventRepo>();
+
+            // Register repositories
+            builder.Services.AddScoped<EventRepo>();
+            builder.Services.AddScoped<OpeningHourRepo>();
+            builder.Services.AddScoped<UserRepo>();
+
+            // Register the password hashing service
+            builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
             // Add services to the container.
             builder.Services.AddRazorPages();
 
+            // Configure cookie-based authentication
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.LoginPath = "/Account/Login";
+                    options.AccessDeniedPath = "/Account/AccessDenied";
+                });
+
+
             var app = builder.Build();
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -31,6 +51,10 @@ namespace ZealanZoo
 
             app.UseRouting();
 
+            // Identify the logged-in user from the authentication cookie
+            app.UseAuthentication();
+
+            // Check whether the user has permission to access a page
             app.UseAuthorization();
 
             app.MapStaticAssets();

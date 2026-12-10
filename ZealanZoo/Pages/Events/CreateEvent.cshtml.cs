@@ -1,11 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using ZealandZooLib.model;
 using ZealandZooLib.repo;
 
 namespace ZealanZoo
 {
+    [Authorize(Roles = "Staff")]
     public class CreateEventModel : PageModel
     {
         private readonly EventRepo _eventRepo;
@@ -44,8 +47,18 @@ namespace ZealanZoo
                 return Page();
             }
 
+            // Retrieve the authenticated user's ID
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // Validate the user ID
+            if (!int.TryParse(userId, out int createdByUserId))
+            {
+                return Forbid();
+            }
+
+            // Assign the event creator
             NewEvent.CreatedAt = DateTime.Now;
-            NewEvent.CreatedByUserId = 1;
+            NewEvent.CreatedByUserId = createdByUserId;
 
             _eventRepo.AddEvent(NewEvent);
             return RedirectToPage("/Index");
