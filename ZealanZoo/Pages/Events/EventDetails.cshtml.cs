@@ -34,10 +34,23 @@ namespace ZealanZoo.Pages.Events
         // Deletes the event and goes back to the overview, since this page no longer has anything to show
         public IActionResult OnPostDelete(int id)
         {
+            // Require the user to be authenticated
+            if (User.Identity?.IsAuthenticated != true)
+            {
+                return Challenge();
+            }
+
+            // Ensure that only Staff can delete events
+            if (!User.IsInRole("Staff"))
+            {
+                return Forbid();
+            }
+
             if (_eventRepo.DeleteEvent(id) == null)
             {
                 return NotFound();
             }
+
             return RedirectToPage("/Events/EventOverview");
         }
     }
