@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using ZealandZooLib.model;
 using ZealandZooLib.repo;
@@ -22,6 +23,13 @@ namespace ZealanZoo.Pages.Events
         public void OnGet()
         {
             UpcomingEvents = _eventRepo.GetUpcomingEvents();
+        }
+
+        // Runs when the Delete button on an event card is submitted
+        public IActionResult OnPostDelete(int id)
+        {
+            _eventRepo.DeleteEvent(id);
+            return RedirectToPage();
         }
     }
 }

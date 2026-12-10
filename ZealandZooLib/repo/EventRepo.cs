@@ -39,10 +39,10 @@ public class EventRepo
         return updatedEvent;
     }
 
-    public Event? GetEventById(int eventId)
-    {
-        return _DBcontext.Events.Find(eventId);
-    }
+    //public Event? GetEventById(int eventId)
+    //{
+    //    return _DBcontext.Events.Find(eventId);
+    //}
     // Retrieves upcoming events from the database, including their categories.
     public List<Event> GetUpcomingEvents()
     {

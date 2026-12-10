@@ -30,5 +30,15 @@ namespace ZealanZoo.Pages.Events
             }
             return Page();
         }
+
+        // Deletes the event and goes back to the overview, since this page no longer has anything to show
+        public IActionResult OnPostDelete(int id)
+        {
+            if (_eventRepo.DeleteEvent(id) == null)
+            {
+                return NotFound();
+            }
+            return RedirectToPage("/Events/EventOverview");
+        }
     }
 }
