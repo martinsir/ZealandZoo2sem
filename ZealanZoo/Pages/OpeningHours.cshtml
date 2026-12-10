@@ -1,0 +1,49 @@
+@page
+@model OpeningHoursModel
+@{
+    ViewData["Title"] = "Åbningstider";
+    var danish = System.Globalization.CultureInfo.GetCultureInfo("da-DK");
+    DayOfWeek[] week =
+    {
+        DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday,
+        DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday
+    };
+}
+
+<h1>Åbningstider</h1>
+<p>Maglegårdsvej 2, B, 4000 Roskilde</p>
+
+<h2>Faste tider</h2>
+<table class="table">
+    @foreach (var day in week)
+    {
+        <tr class="@(day == DateTime.Today.DayOfWeek ? "table-active fw-bold" : "")">
+            <td>@danish.DateTimeFormat.GetDayName(day)</td>
+            <td>@Model.WeekdayText(day)</td>
+        </tr>
+    }
+</table>
+
+<h2>Kalender – @Model.Month.ToString("MMMM yyyy", danish)</h2>
+<div style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px;">
+    @foreach (var day in week)
+    {
+        <strong>@danish.DateTimeFormat.GetAbbreviatedDayName(day)</strong>
+    }
+
+    @for (int i = 0; i < Model.EmptyCells; i++)
+    {
+        <div></div>
+    }
+
+    @for (int i = 0; i < Model.DaysInMonth; i++)
+    {
+        var date = Model.Month.AddDays(i);
+        var text = Model.DateText(date);
+
+        <div class="border rounded p-1 @(text == "Lukket" ? "" : "bg-success-subtle")" title="@Model.Note(date)">
+            <div>@date.Day</div>
+            <small>@text</small>
+        </div>
+    }
+</div>
