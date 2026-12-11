@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using ZealandZooLib.model;
 using ZealandZooLib.repo;
 
@@ -81,10 +82,34 @@ namespace ZealanZoo.Pages.Events
                 return Page();
             }
 
-            var existing = _eventRepo.GetEventById(id);
+            // Begin a transaction to prevent concurrent capacity changes
+            using var transaction = _context.Database.BeginTransaction();
+
+            // Lock the event during editing
+            var existing = _context.Events
+                .FromSqlInterpolated(
+                    $"SELECT * FROM dbo.[Event] WITH (UPDLOCK, HOLDLOCK) WHERE EventId = {id}")
+                .SingleOrDefault();
+
             if (existing == null)
             {
                 return NotFound();
+            }
+
+            // Count existing registrations
+            int registeredCount = _context.Registrations.Count(r =>
+                r.EventId == id);
+
+            // Prevent reducing capacity below the registration count
+            if (EventToEdit.MaxParticipants.HasValue &&
+                EventToEdit.MaxParticipants.Value < registeredCount)
+            {
+                ModelState.AddModelError(
+                    "EventToEdit.MaxParticipants",
+                    $"Maximum participants cannot be lower than the current number of registrations ({registeredCount}).");
+
+                LoadCategories();
+                return Page();
             }
 
             // Copy only the fields the form edits, so CreatedAt and CreatedByUserId can't be overwritten by the form
@@ -96,6 +121,10 @@ namespace ZealanZoo.Pages.Events
             existing.CategoryId = EventToEdit.CategoryId;
 
             _eventRepo.UpdateEvent(existing);
+
+            // Complete the transaction
+            transaction.Commit();
+
             return RedirectToPage("/Events/EventDetails", new { id, view });
         }
 

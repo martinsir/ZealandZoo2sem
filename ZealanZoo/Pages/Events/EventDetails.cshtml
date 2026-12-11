@@ -40,11 +40,28 @@
                 @(Model.SelectedEvent.MaxParticipants?.ToString() ?? "Unlimited")
             </p>
 
+            <p>
+                <strong>Registered participants:</strong>
+                @Model.RegisteredCount
+            </p>
+
+            <p>
+                <strong>Available spots:</strong>
+                @(Model.AvailableSpots?.ToString() ?? "Unlimited")
+            </p>
+
         </div>
 
 
     </div>
 
+    @* Display the registration result *@
+    @if (TempData["RegistrationMessage"] != null)
+    {
+        <div class="alert alert-info mt-3">
+            @TempData["RegistrationMessage"]
+        </div>
+    }
 
     @* Event registration *@
     <div class="mt-3">
@@ -52,8 +69,27 @@
         {
             if (Model.IsRegistered)
             {
-                <button class="btn btn-success" disabled>
-                    Already registered
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success" disabled>
+                        Already registered
+                    </button>
+
+                    <form method="post"
+                          asp-page-handler="CancelRegistration"
+                          asp-route-id="@Model.SelectedEvent.EventId"
+                          asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
+                          onsubmit="return confirm('Cancel your registration?');">
+
+                        <button type="submit" class="btn btn-outline-danger">
+                            Cancel registration
+                        </button>
+                    </form>
+                </div>
+            }
+            else if (Model.IsFull)
+            {
+                <button class="btn btn-danger" disabled>
+                    Event full
                 </button>
             }
             else
