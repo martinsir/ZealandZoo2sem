@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using ZealandZooLib.model;
 using ZealandZooLib.repo;
+using ZealanZoo.Data;
 
 namespace ZealanZoo
 {
@@ -37,6 +38,15 @@ namespace ZealanZoo
 
 
             var app = builder.Build();
+
+            // Initialize test accounts in Development
+            if (app.Environment.IsDevelopment() &&
+                app.Configuration.GetValue<bool>("TestUsers:Enabled"))
+            {
+                TestUserInitializer.Initialize(
+                    app.Services,
+                    app.Configuration);
+            }
 
 
             // Configure the HTTP request pipeline.
