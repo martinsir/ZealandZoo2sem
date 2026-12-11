@@ -38,6 +38,35 @@ namespace ZealanZoo
             ModelState.Remove("NewEvent.Category");
             ModelState.Remove("NewEvent.CreatedByUser");
 
+            //validate the event title
+            if (string.IsNullOrWhiteSpace(NewEvent.Title))
+            {
+                ModelState.AddModelError("NewEvent.Title", "Title is required.");
+            }
+            else if (NewEvent.Title.Length > 100)
+            {
+                ModelState.AddModelError("NewEvent.Title", "Title cannot exceed 100 characters.");
+            }
+
+            //Validate the event description
+            if (string.IsNullOrWhiteSpace(NewEvent.Description))
+            {
+                ModelState.AddModelError("NewEvent.Description", "Description is required.");
+            }
+
+            //Validate the selected category
+            if (!_context.EventCategories.Any(c => c.CategoryId == NewEvent.CategoryId))
+            {
+                ModelState.AddModelError("NewEvent.CategoryId", "Please select a valid category");
+            }
+
+            //Validate participant limit
+            if (NewEvent.MaxParticipants.HasValue && NewEvent.MaxParticipants.Value <= 0)
+            {
+                ModelState.AddModelError("NewEvent.MaxParticipants", "Maximum participants must be greater than zero.");
+            }
+
+
             if (NewEvent.EndTime <= NewEvent.StartTime)
                 ModelState.AddModelError("NewEvent.EndTime", "End time must be after start time.");
 

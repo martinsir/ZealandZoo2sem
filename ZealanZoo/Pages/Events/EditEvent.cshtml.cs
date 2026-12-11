@@ -44,6 +44,34 @@ namespace ZealanZoo.Pages.Events
             ModelState.Remove("EventToEdit.Category");
             ModelState.Remove("EventToEdit.CreatedByUser");
 
+            // Validate the event title
+            if (string.IsNullOrWhiteSpace(EventToEdit.Title))
+            {
+                ModelState.AddModelError("EventToEdit.Title", "Title is required.");
+            }
+            else if (EventToEdit.Title.Length > 100)
+            {
+                ModelState.AddModelError("EventToEdit.Title", "Title cannot exceed 100 characters.");
+            }
+
+            // Validate the event description
+            if (string.IsNullOrWhiteSpace(EventToEdit.Description))
+            {
+                ModelState.AddModelError("EventToEdit.Description", "Description is required.");
+            }
+
+            // Validate the selected category
+            if (!_context.EventCategories.Any(c => c.CategoryId == EventToEdit.CategoryId))
+            {
+                ModelState.AddModelError("EventToEdit.CategoryId", "Please select a valid category.");
+            }
+
+            // Validate the participant limit
+            if (EventToEdit.MaxParticipants.HasValue && EventToEdit.MaxParticipants.Value <= 0)
+            {
+                ModelState.AddModelError("EventToEdit.MaxParticipants", "Maximum participants must be greater than zero.");
+            }
+
             if (EventToEdit.EndTime <= EventToEdit.StartTime)
                 ModelState.AddModelError("EventToEdit.EndTime", "End time must be after start time.");
 
