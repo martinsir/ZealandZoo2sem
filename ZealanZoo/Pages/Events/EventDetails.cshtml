@@ -35,6 +35,11 @@
 
             </p>
 
+            <p>
+                <strong>Max participants:</strong>
+                @(Model.SelectedEvent.MaxParticipants?.ToString() ?? "Unlimited")
+            </p>
+
         </div>
 
 
@@ -46,6 +51,7 @@
         <div class="d-flex gap-2 mt-3">
             <a asp-page="/Events/EditEvent"
                asp-route-id="@Model.SelectedEvent.EventId"
+               asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
                class="btn btn-warning">
                 Edit
             </a>
@@ -60,6 +66,8 @@
     }
 }
 
-<a asp-page="/Events/EventOverview" class="btn btn-secondary mt-3">
+<a asp-page="/Events/EventOverview"
+   asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
+   class="btn btn-secondary mt-3">
     Back to Events
 </a>

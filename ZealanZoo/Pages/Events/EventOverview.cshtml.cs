@@ -13,6 +13,9 @@ namespace ZealanZoo.Pages.Events
         // Stores the upcoming events that will be displayed on the page
         public List<Event> UpcomingEvents { get; set; } = new();
 
+        // Determines whether events are displayed as a list
+        public bool IsListView { get; private set; }
+
         // Dependency Injection provides the repository through the constructor
         public EventOverviewModel(EventRepo eventRepo)
         {
@@ -20,8 +23,11 @@ namespace ZealanZoo.Pages.Events
             _eventRepo = eventRepo;
         }
         // Runs when the user opens the page with a GET request
-        public void OnGet()
+        public void OnGet(string? view)
         {
+            // Determine the selected view mode
+            IsListView = view == "list";
+
             UpcomingEvents = _eventRepo.GetUpcomingEvents();
         }
 

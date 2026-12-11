@@ -8,9 +8,9 @@
 
 <div class="row">
     <div class="col-md-6">
-        <form method="post" asp-route-id="@Model.EventToEdit.EventId">
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-            <input type="hidden" asp-for="EventToEdit.EventId" />
+        <form method="post"
+              asp-route-id="@Model.EventToEdit.EventId"
+              asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())">
 
             <div class="mb-3">
                 <label asp-for="EventToEdit.Title" class="form-label">Title</label>
@@ -52,7 +52,12 @@
             </div>
 
             <button type="submit" class="btn btn-primary">Save changes</button>
-            <a asp-page="/Events/EventDetails" asp-route-id="@Model.EventToEdit.EventId" class="btn btn-secondary">Cancel</a>
+            <a asp-page="/Events/EventDetails"
+               asp-route-id="@Model.EventToEdit.EventId"
+               asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
+               class="btn btn-secondary">
+                Cancel
+            </a>
         </form>
     </div>
 </div>

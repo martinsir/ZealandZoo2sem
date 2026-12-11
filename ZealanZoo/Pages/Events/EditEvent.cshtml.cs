@@ -38,7 +38,7 @@ namespace ZealanZoo.Pages.Events
             return Page();
         }
 
-        public IActionResult OnPost(int id)
+        public IActionResult OnPost(int id, string? view)
         {
             // Navigation properties aren't posted by the form, so drop their validation
             ModelState.Remove("EventToEdit.Category");
@@ -68,7 +68,7 @@ namespace ZealanZoo.Pages.Events
             existing.CategoryId = EventToEdit.CategoryId;
 
             _eventRepo.UpdateEvent(existing);
-            return RedirectToPage("/Events/EventDetails", new { id });
+            return RedirectToPage("/Events/EventDetails", new { id, view });
         }
 
         private void LoadCategories()
