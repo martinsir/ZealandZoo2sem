@@ -1,0 +1,71 @@
+﻿@page
+@model ZealanZoo.Pages.Events.ParticipantsModel
+
+@{
+    ViewData["Title"] = "Participants";
+}
+
+@if (Model.SelectedEvent != null)
+{
+    <h1>Participants</h1>
+    <h3>@Model.SelectedEvent.Title</h3>
+
+    <hr />
+
+    <p>
+        <strong>Max participants:</strong>
+        @(Model.SelectedEvent.MaxParticipants?.ToString() ?? "Unlimited")
+    </p>
+
+    <p>
+        <strong>Registered participants:</strong>
+        @Model.Registrations.Count
+    </p>
+
+    <p>
+        <strong>Available spots:</strong>
+        @(Model.SelectedEvent.MaxParticipants.HasValue
+            ? Math.Max(0, Model.SelectedEvent.MaxParticipants.Value
+                - Model.Registrations.Count).ToString()
+            : "Unlimited")
+    </p>
+
+    @* Display registered participants *@
+    @if (Model.Registrations.Count == 0)
+    {
+        <div class="alert alert-info">
+            No participants have registered for this event.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Registered at</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var registration in Model.Registrations)
+                {
+                    <tr>
+                        <td>@registration.User.Name</td>
+                        <td>@registration.User.Role</td>
+                        <td>
+                            @registration.RegisteredAt.ToString("dd/MM/yyyy HH:mm")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a asp-page="/Events/EventDetails"
+       asp-route-id="@Model.SelectedEvent.EventId"
+       asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
+       class="btn btn-secondary">
+        Back to Event
+    </a>
+}

@@ -104,5 +104,16 @@ namespace ZealandZooLib.repo
 
             return deletedRows > 0;
         }
+
+        // Returns all registered participants for a specific event
+        public List<Registration> GetRegistrationsByEventId(int eventId)
+        {
+            return _DBcontext.Registrations
+                .AsNoTracking()
+                .Include(r => r.User)
+                .Where(r => r.EventId == eventId)
+                .OrderBy(r => r.User.Name)
+                .ToList();
+        }
     }
 }

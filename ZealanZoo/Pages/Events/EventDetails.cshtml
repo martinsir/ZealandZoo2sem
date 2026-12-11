@@ -8,6 +8,38 @@
 
 @if (Model.SelectedEvent != null)
 {
+    @* Only Staff can see administration buttons *@
+    @if (User.IsInRole("Staff"))
+    {
+        <div class="d-flex flex-wrap gap-2 mb-3">
+
+            <a asp-page="/Events/Participants"
+               asp-route-id="@Model.SelectedEvent.EventId"
+               asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
+               class="btn btn-primary">
+                View participants
+            </a>
+
+            <a asp-page="/Events/EditEvent"
+               asp-route-id="@Model.SelectedEvent.EventId"
+               asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+            @* Delete requires a POST request *@
+            <form method="post"
+                  asp-page-handler="Delete"
+                  asp-route-id="@Model.SelectedEvent.EventId"
+                  onsubmit="return confirm('Delete this event?');">
+                <button type="submit" class="btn btn-danger">
+                    Delete
+                </button>
+            </form>
+
+        </div>
+    }
+
     <div class="card">
         <div class="card-body">
 
@@ -113,27 +145,6 @@
             </a>
         }
     </div>
-
-
-    @* Only Staff can see administration buttons *@
-    @if (User.IsInRole("Staff"))
-    {
-        <div class="d-flex gap-2 mt-3">
-            <a asp-page="/Events/EditEvent"
-               asp-route-id="@Model.SelectedEvent.EventId"
-               asp-route-view="@(Model.HttpContext.Request.Query["view"].ToString())"
-               class="btn btn-warning">
-                Edit
-            </a>
-
-            @* Delete is a POST form so a plain link can't delete events *@
-            <form method="post" asp-page-handler="Delete"
-                  asp-route-id="@Model.SelectedEvent.EventId"
-                  onsubmit="return confirm('Delete this event?');">
-                <button type="submit" class="btn btn-danger">Delete</button>
-            </form>
-        </div>
-    }
 }
 
 <a asp-page="/Events/EventOverview"
