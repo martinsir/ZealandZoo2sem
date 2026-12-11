@@ -57,6 +57,16 @@ public class EventRepo
             .ToList();
     }
 
+    // Retrieves the events that start in the period [from, to), including their categories.
+    public List<Event> GetEventsBetween(DateTime from, DateTime to)
+    {
+        return _DBcontext.Events
+            .Include(e => e.Category)
+            .Where(e => e.StartTime >= from && e.StartTime < to)
+            .OrderBy(e => e.StartTime)
+            .ToList();
+    }
+
     public Event? GetEventById(int eventId)
     {
         //Retrive a single event and its category from the database

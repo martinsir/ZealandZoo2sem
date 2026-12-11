@@ -1,0 +1,57 @@
+@page
+@model ZealanZoo.Pages.Events.EventCalendarModel
+@{
+    ViewData["Title"] = "Event Calendar";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("en-GB");
+    var weekdays = new[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+}
+
+<h1>Event Calendar</h1>
+
+<p>
+    See what's happening at ZealandZoo, or
+    <a asp-page="/Events/EventOverview">view the upcoming events as a list</a>.
+</p>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a class="btn btn-outline-secondary" asp-page="/Events/EventCalendar"
+       asp-route-year="@Model.PreviousMonth.Year" asp-route-month="@Model.PreviousMonth.Month">&laquo; Previous</a>
+
+    <h2 class="mb-0">@Model.FirstDay.ToString("MMMM yyyy", culture)</h2>
+
+    <a class="btn btn-outline-secondary" asp-page="/Events/EventCalendar"
+       asp-route-year="@Model.NextMonth.Year" asp-route-month="@Model.NextMonth.Month">Next &raquo;</a>
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px;">
+    @foreach (var name in weekdays)
+    {
+        <strong>@name</strong>
+    }
+
+    @* Empty cells so the 1st lands on the right weekday *@
+    @for (int i = 0; i < Model.EmptyCells; i++)
+    {
+        <div></div>
+    }
+
+    @for (int day = 1; day <= Model.DaysInMonth; day++)
+    {
+        var date = Model.FirstDay.AddDays(day - 1);
+        var isToday = date == DateTime.Today;
+
+        <div class="border rounded p-1 @(isToday ? "border-primary border-2" : "")" style="min-height:90px;">
+            <div class="@(isToday ? "fw-bold" : "")">@day</div>
+
+            @foreach (var zooEvent in Model.EventsOn(day))
+            {
+                <a asp-page="/Events/EventDetails" asp-route-id="@zooEvent.EventId"
+                   class="d-block small text-white text-decoration-none text-truncate rounded px-1 mb-1"
+                   style="background-color:@Model.ColorFor(zooEvent)"
+                   title="@zooEvent.Title">
+                    @zooEvent.StartTime.ToString("HH:mm", culture) @zooEvent.Title
+                </a>
+            }
+        </div>
+    }
+</div>

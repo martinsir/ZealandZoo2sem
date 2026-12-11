@@ -1,0 +1,125 @@
+@page
+@model ZealanZoo.Pages.ManageOpeningHoursModel
+@{
+    ViewData["Title"] = "Administrer åbningstider";
+    var danish = System.Globalization.CultureInfo.GetCultureInfo("da-DK");
+}
+
+<h1>Administrer åbningstider</h1>
+<p><a asp-page="/OpeningHours">&laquo; Tilbage til åbningstider</a></p>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-success">@Model.Message</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="alert alert-danger">@Model.Error</div>
+}
+
+<h2>Faste tider</h2>
+<p class="text-muted">Sæt hak ved <em>Lukket</em>, hvis zoo ikke har åbent den ugedag.</p>
+
+<form method="post" asp-page-handler="SaveWeek">
+    <table class="table align-middle w-auto">
+        <thead>
+            <tr>
+                <th>Ugedag</th>
+                <th>Åbner</th>
+                <th>Lukker</th>
+                <th>Lukket</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Days.Count; i++)
+            {
+                var day = Model.Days[i];
+                <tr>
+                    <td>
+                        @danish.DateTimeFormat.GetDayName((DayOfWeek)day.Weekday)
+                        <input type="hidden" name="days[@i].Weekday" value="@day.Weekday" />
+                    </td>
+                    <td><input type="time" class="form-control" name="days[@i].Opens" value="@day.Opens" /></td>
+                    <td><input type="time" class="form-control" name="days[@i].Closes" value="@day.Closes" /></td>
+                    <td>
+                        @* Afkrydsningsfeltet står før det skjulte felt, så "true" vinder, når der er sat hak *@
+                        <input type="checkbox" class="form-check-input" name="days[@i].IsClosed" value="true" @(day.IsClosed ? "checked" : "") />
+                        <input type="hidden" name="days[@i].IsClosed" value="false" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Gem faste tider</button>
+</form>
+
+<h2 class="mt-5">Særlige dage</h2>
+<p class="text-muted">
+    En særlig dag går forud for den faste tid. Brug den til helligdage, lukkedage eller ændrede tider.
+</p>
+
+@if (Model.SpecialDays.Count == 0)
+{
+    <p>Der er ingen kommende særlige dage.</p>
+}
+else
+{
+    <table class="table align-middle w-auto">
+        <thead>
+            <tr>
+                <th>Dato</th>
+                <th>Tid</th>
+                <th>Note</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var special in Model.SpecialDays)
+            {
+                <tr>
+                    <td>@special.Date.ToString("dddd d. MMMM yyyy", danish)</td>
+                    <td>@Model.TimeText(special)</td>
+                    <td>@special.Note</td>
+                    <td>
+                        <form method="post" asp-page-handler="DeleteSpecial" asp-route-id="@special.SpecialId"
+                              onsubmit="return confirm('Slet denne særlige dag?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Slet</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h3 class="h5 mt-4">Tilføj en særlig dag</h3>
+<p class="text-muted">Findes datoen allerede, bliver den rettet.</p>
+
+<form method="post" asp-page-handler="AddSpecial" class="row g-3">
+    <div class="col-md-3">
+        <label class="form-label" for="specialDate">Dato</label>
+        <input id="specialDate" type="date" class="form-control" name="input.Date"
+               value="@(Model.NewSpecial.Date?.ToString("yyyy-MM-dd"))" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="specialOpens">Åbner</label>
+        <input id="specialOpens" type="time" class="form-control" name="input.Opens" value="@Model.NewSpecial.Opens" />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label" for="specialCloses">Lukker</label>
+        <input id="specialCloses" type="time" class="form-control" name="input.Closes" value="@Model.NewSpecial.Closes" />
+    </div>
+    <div class="col-md-5">
+        <label class="form-label" for="specialNote">Note (valgfri)</label>
+        <input id="specialNote" type="text" class="form-control" name="input.Note" maxlength="200" value="@Model.NewSpecial.Note" />
+    </div>
+    <div class="col-12">
+        <input id="specialClosed" type="checkbox" class="form-check-input" name="input.IsClosed" value="true" @(Model.NewSpecial.IsClosed ? "checked" : "") />
+        <input type="hidden" name="input.IsClosed" value="false" />
+        <label class="form-check-label ms-1" for="specialClosed">Lukket hele dagen</label>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Gem særlig dag</button>
+    </div>
+</form>

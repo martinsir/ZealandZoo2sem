@@ -13,6 +13,11 @@
 <h1>Åbningstider</h1>
 <p>Maglegårdsvej 2, B, 4000 Roskilde</p>
 
+@if (User.IsInRole("Staff"))
+{
+    <p><a class="btn btn-warning btn-sm" asp-page="/ManageOpeningHours">Rediger åbningstider</a></p>
+}
+
 <h2>Faste tider</h2>
 <table class="table">
     @foreach (var day in week)

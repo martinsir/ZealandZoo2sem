@@ -33,23 +33,27 @@
                             <a class="nav-link text-dark" asp-area="" asp-page="/Events/EventOverview">Events</a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Events/EventCalendar">Event Calendar</a>
+                        </li>
+
                         @if (User.IsInRole("Staff"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-page="/Events/CreateEvent">Create Event</a>
                             </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-page="/ManageOpeningHours">Manage Opening Hours</a>
+                            </li>
                         }
 
 
-                    </ul>
-
-                    @* Account navigation *@
-                    <ul class="navbar-nav ms-auto align-items-sm-center">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
-                                <span class="nav-link text-dark fw-semibold">
-                                    @User.Identity.Name
+                                <span class="nav-link text-dark">
+                                    Welcome, @(User.Identity?.Name)
                                 </span>
                             </li>
 
