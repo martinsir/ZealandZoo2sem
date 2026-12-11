@@ -21,6 +21,7 @@ namespace ZealanZoo
             builder.Services.AddScoped<EventRepo>();
             builder.Services.AddScoped<OpeningHourRepo>();
             builder.Services.AddScoped<UserRepo>();
+            builder.Services.AddScoped<RegistrationRepo>();
 
             // Register the password hashing service
             builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
